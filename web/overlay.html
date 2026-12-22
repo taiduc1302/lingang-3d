@@ -1,0 +1,196 @@
+<style>
+#c{touch-action:none}
+:root{--head:"Bahnschrift SemiBold Condensed","Bahnschrift","Segoe UI",Inter,Arial,sans-serif}
+#ui{display:none!important}
+.xo{font-family:"Segoe UI",Inter,"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:#192437}
+#xo-top{position:fixed;z-index:40;left:1.4vw;top:9vh;display:flex;gap:6px;align-items:stretch;font-weight:600;font-size:12px;max-width:61vw;flex-wrap:wrap}
+#xo-top button,#xo-top a{font:inherit;letter-spacing:.06em;color:#192437;background:rgba(255,255,255,.95);border:1px solid #192437;border-radius:3px;padding:7px 11px;cursor:pointer;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:6px;line-height:1}
+#xo-top button:hover,#xo-top a:hover{background:#fff}
+#xo-top svg{width:14px;height:14px;flex:none}
+#xo-top a.hot{background:#e8601c;border-color:#e8601c;color:#fff}
+#xo-lang{margin-left:6px;background:#192437!important;color:#fff!important}
+.xo-pop{position:fixed;z-index:46;left:1.4vw;top:calc(9vh + 40px);background:#fff;box-shadow:0 8px 30px rgba(10,18,30,.35);border-radius:4px;display:none;max-height:74vh;overflow:auto}
+.xo-pop.on{display:block}
+#xo-stages{width:min(400px,92vw);font-size:13px}
+#xo-stages div{display:flex;gap:8px;align-items:baseline;padding:8px 12px;border-bottom:1px solid #e4e8ee;cursor:pointer}#xo-stages div:hover,#xo-stages div.now{background:#f1f4f8}
+#xo-stages b{font-weight:600;color:#e8601c;min-width:22px}#xo-stages i{font-style:normal;margin-left:auto;font-size:10px;letter-spacing:.08em;color:#647084;white-space:nowrap}
+#xo-langs{width:210px;font-size:14px}
+#xo-langs div{padding:10px 14px;border-bottom:1px solid #e4e8ee;cursor:pointer;display:flex;justify-content:space-between}#xo-langs div:hover{background:#f1f4f8}#xo-langs div.now{font-weight:700}#xo-langs div.now::after{content:"\2713";color:#e8601c}
+#xo-cost{width:min(580px,94vw);font-size:13px;line-height:1.45;padding:16px 18px;box-sizing:border-box;border-top:5px solid #e8601c}
+#xo-cost h3{font:600 22px/1.1 "Bahnschrift SemiBold Condensed","Bahnschrift","Segoe UI",sans-serif;text-transform:uppercase;margin:0 0 4px}
+#xo-cost h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#e8601c;margin:14px 0 6px}
+#xo-cost .bar{display:flex;align-items:center;gap:8px;margin:3px 0}#xo-cost .bar span:first-child{width:150px}#xo-cost .bar em{display:block;height:12px;background:#e8a91c;border-radius:0 2px 2px 0}
+#xo-cost table{border-collapse:collapse;width:100%;font-size:12.5px}#xo-cost td,#xo-cost th{padding:4px 6px;border-bottom:1px solid #e4e8ee;text-align:right}#xo-cost td:first-child,#xo-cost th:first-child{text-align:left}
+#xo-cost tr.tot td{font-weight:700;border-top:2px solid #192437}
+#xo-cost .small{font-size:11.5px;color:#647084;margin-top:10px}#xo-cost a{color:#c4470f}
+#xo-cost a.dl{display:inline-block;margin-top:10px;padding:7px 12px;border:1.5px solid #c4470f;border-radius:3px;font-weight:600;text-decoration:none}#xo-cost a.dl:hover{background:#c4470f;color:#fff}
+/* the player bar under the 3D view */
+#xo-bar{position:fixed;z-index:38;left:1.6vw;right:37.6vw;bottom:4.6vh;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+#xo-row{display:flex;gap:8px;align-items:center;pointer-events:auto}
+#xo-row button{font:600 13px "Segoe UI",Inter,Arial,sans-serif;letter-spacing:.04em;color:#192437;background:rgba(255,255,255,.96);border:1px solid #192437;border-radius:4px;height:38px;padding:0 13px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+#xo-row button svg{width:15px;height:15px;flex:none}
+#xo-row button.main{background:#192437;color:#fff;min-width:96px;justify-content:center}
+#xo-row button:hover{box-shadow:0 2px 10px rgba(10,18,30,.3)}
+#xo-now{flex:0 1 auto;min-width:0;color:#fff;font:600 15px/1.15 "Segoe UI",Inter,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:9px 10px;background:rgba(13,18,28,.62);border-radius:3px}
+#xo-row #xo-reset{margin-left:auto}
+#xo-now b{color:#ffb38a;font-weight:700;margin-right:6px}
+#xo-rail{display:flex;gap:5px;align-items:center;pointer-events:auto;padding:3px 0}
+#xo-rail button{flex:1;height:8px;min-width:8px;border:0;border-radius:4px;background:rgba(255,255,255,.5);cursor:pointer;padding:0;position:relative}
+#xo-rail button::after{content:"";position:absolute;inset:-9px 0}
+#xo-rail button.done{background:rgba(255,255,255,.92)}#xo-rail button.now{background:#ff6b2c}#xo-rail button:hover{background:#ffd0b8}
+#what{bottom:14.5vh!important}
+#xo-hint{position:fixed;z-index:39;left:32vw;top:46vh;transform:translate(-50%,-50%);background:rgba(15,22,34,.82);color:#fff;font:600 14px "Segoe UI",Inter,Arial,sans-serif;padding:10px 16px;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .5s;display:flex;gap:10px;align-items:center;white-space:nowrap}
+#xo-hint.on{opacity:1}#xo-hint svg{width:22px;height:22px;animation:xo-sway 1.6s ease-in-out infinite}
+@keyframes xo-sway{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+/* the welcome card */
+html,body{max-width:100vw;overflow:hidden}
+#hero{box-sizing:border-box!important}
+#xo-help{position:fixed;z-index:60;inset:0;background:rgba(9,13,21,.6);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1.5}
+#xo-help.off{display:none}
+#xo-help .box{width:min(600px,92vw);max-height:92vh;overflow:auto;background:#fff;padding:24px 26px 20px;box-sizing:border-box;border-top:6px solid #e8601c;border-radius:4px;position:relative}
+#xo-help h1{font:600 30px/1.05 "Bahnschrift SemiBold Condensed","Bahnschrift","Segoe UI",sans-serif;text-transform:uppercase;margin:0 0 2px;padding-right:120px}
+#xo-help h1 small{display:block;font:600 13px "Segoe UI",Inter,Arial,sans-serif;letter-spacing:.12em;color:#e8601c;margin-top:6px}
+#xo-help p{margin:10px 0 0}
+#xo-help .by{color:#647084;font-size:12.5px;margin-top:4px}
+#xo-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+#xo-tips div{background:#f1f4f8;border-radius:4px;padding:10px 8px;text-align:center;font-size:12.5px;color:#4a566a}
+#xo-tips svg{width:26px;height:26px;display:block;margin:0 auto 4px;color:#192437}#xo-tips b{display:block;color:#192437;font-size:13.5px}
+#xo-help .go{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+#xo-help .go button{font:600 14px "Segoe UI",Inter,Arial,sans-serif;letter-spacing:.04em;padding:11px 18px;cursor:pointer;border:1px solid #192437;background:#fff;color:#192437;border-radius:4px;display:flex;align-items:center;gap:8px}
+#xo-help .go button.main{background:#e8601c;border-color:#e8601c;color:#fff;flex:1;justify-content:center;font-size:15px}
+#xo-help .go button.main small{font-weight:400;opacity:.9}
+#xo-help details{margin-top:14px;font-size:12.5px;color:#4a566a}#xo-help summary{cursor:pointer;font-weight:600;color:#192437}
+#xo-help .tags span{display:inline-block;font-size:11px;letter-spacing:.08em;border:1px solid #192437;padding:1px 6px;margin-right:4px;color:#192437}
+#xo-help a{color:#c4470f}
+#xo-wlang{position:absolute;right:16px;top:18px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+#xo-wlang button{font:600 11.5px "Segoe UI",Inter,"Microsoft YaHei",Arial,sans-serif;border:1px solid #c9d0da;background:#fff;color:#4a566a;border-radius:3px;padding:3px 7px;cursor:pointer}
+#xo-wlang button.now{background:#192437;border-color:#192437;color:#fff}
+#xo-x{position:absolute;right:8px;bottom:8px;display:none}
+@media (max-aspect-ratio:1/1){
+ #xo-top{top:7vh;left:3vw;max-width:94vw;gap:5px}#xo-top button,#xo-top a{padding:8px 9px;font-size:11.5px}#xo-top .wide{display:none}
+ .xo-pop{left:3vw;top:calc(7vh + 42px)}
+ #xo-bar{left:3vw;right:3vw;bottom:calc(40vh + 8px);gap:5px}#xo-row{gap:6px}#xo-row button{height:40px;padding:0 11px}#xo-row button .lbl{display:none}#xo-row button.main{min-width:52px}#xo-row button.main .lbl{display:none}
+ #xo-now{font-size:13.5px}#what{bottom:calc(40vh + 74px)!important}#credits{display:none!important}
+ #xo-hint{left:50vw;top:30vh;white-space:normal;max-width:78vw;text-align:left;font-size:13px;border-radius:14px}
+ #hdr{display:none!important}#clock b{font-size:4vw!important;max-width:92vw}
+ #big.long{font-size:4.7vw!important;white-space:normal!important;line-height:1.05!important}
+ #xo-help h1{font-size:25px;padding-right:0;margin-top:34px}#xo-wlang{left:16px;right:16px;top:14px;max-width:none;justify-content:flex-start}
+}
+@media (max-width:760px) and (min-aspect-ratio:1/1){#xo-row button .lbl{display:none}#xo-top .wide{display:none}}
+</style>
+<div id="xo-top" class="xo">
+ <button id="xo-stb" aria-haspopup="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span data-t="Stages">Stages</span></button>
+ <button id="xo-cb" aria-haspopup="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13V8M8 13V3M13 13V6"/></svg><span data-t="Cost">Cost</span></button>
+ <a id="xo-dwg" href="Lingang_UDC_concept_drawings_v1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 2.5h11v11h-11zM2.5 6h11M6 6v7.5"/></svg><span data-t="Drawings">Drawings</span></a>
+ <a class="hot wide" id="xo-film" href="__YT__" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg><span data-t="Film">Film</span></a>
+ <a class="wide" href="__ARTICLE__" target="_blank" rel="noopener"><span data-t="Article">Article</span></a>
+ <button id="xo-hb" aria-label="Help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.3a1.8 1.8 0 113 1.3c-.7.6-1.3 1-1.3 1.9M8 11.6v.2"/></svg><span class="wide" data-t="Help">Help</span></button>
+ <button id="xo-lang" aria-haspopup="true" aria-label="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c2.2 2 2.2 10.600 0 12.600M8 1.700c-2.200 2-2.200 10.600 0 12.600"/></svg><span id="xo-langname">English</span></button>
+</div>
+<div id="xo-stages" class="xo xo-pop"></div>
+<div id="xo-langs" class="xo xo-pop"></div>
+<div id="xo-cost" class="xo xo-pop"></div>
+<div id="xo-bar" class="xo">
+ <div id="xo-row">
+  <button id="xo-back" aria-label="Back"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M11 3L4 8l7 5z"/></svg><span class="lbl" data-t="Back">Back</span></button>
+  <button id="xo-play" class="main" aria-label="Play"><svg id="xo-pi" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.500l10 5.500-10 5.500z"/></svg><span class="lbl" id="xo-pl">Play</span></button>
+  <button id="xo-next" aria-label="Next"><span class="lbl" data-t="Next">Next</span><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l7 5-7 5z"/></svg></button>
+  <div id="xo-now"></div>
+  <button id="xo-reset" aria-label="Reset view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8a5 5 0 105-5H4.500M6.500 1L4.200 3l2.300 2.200"/></svg><span class="lbl" data-t="Reset view">Reset view</span></button>
+ </div>
+ <div id="xo-rail"></div>
+</div>
+<div id="xo-hint" class="xo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11V5.500a1.500 1.500 0 013 0V11m0-1.500a1.500 1.500 0 013 0V12m0-1a1.500 1.500 0 013 0v4.500c0 3-2 5.500-5.500 5.500S7 19 6 17l-2-3.500a1.400 1.400 0 012.300-1.500L9 14.500"/></svg><span id="xo-hinttext"></span></div>
+<div id="xo-help" class="xo"><div class="box">
+ <div id="xo-wlang"></div>
+ <h1><span data-t="A data center in the sea">A data center in the sea</span><small data-t="Step by step in 3D">Step by step in 3D</small></h1>
+ <p data-t="How the data center in the Lingang offshore wind farm off Shanghai was built, delivered and run: a steel cylinder with 192 racks, standing on four piles, cooled by the sea."></p>
+ <div class="by" data-t="Rebuilt in 3D from the public design report by a civil estimator."></div>
+ <div id="xo-tips">
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 0114-5.300M20 12a8 8 0 01-14 5.300M18 3v4h-4M6 21v-4h4"/></svg><b data-t="Turn">Turn</b><span data-t="drag">drag</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M10.500 8v5M8 10.500h5"/></svg><b data-t="Zoom">Zoom</b><span data-t="scroll or pinch">scroll or pinch</span></div>
+  <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><b data-t="Jump">Jump</b><span data-t="pick any stage below">pick any stage below</span></div>
+ </div>
+ <div class="go"><button class="main" id="xo-tour"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor"><path d="M4 2.500l10 5.500-10 5.500z"/></svg><span><span data-t="Play the story">Play the story</span> <small>· <span data-t="about two minutes">about two minutes</span></small></span></button><button id="xo-free" data-t="Explore on my own">Explore on my own</button></div>
+ <details><summary data-t="What is real and what is a concept">What is real and what is a concept</summary>
+  <p class="tags"><span data-t="RECORD">RECORD</span> <span data-t="the design report, the builders' accounts and public reports"></span><br><span data-t="CONCEPT" style="margin-top:4px">CONCEPT</span> <span data-t="the author's assumption"></span></p>
+  <p data-t="Illustration from public sources. The waterline, the vessels, the cable routes, the turbine layout and the layout inside are the author's concept, not the operator's design. Not affiliated with HiCloud or Highlander. Textures and skies: Poly Haven (CC0)."></p>
+  <p><span data-t="Made by">Made by</span> <a href="https://www.linkedin.com/in/vutaiduc/" target="_blank" rel="noopener">Michael Vu</a>, <span data-t="civil estimator">civil estimator</span>. <span class="xo-links"><a class="xo-yt" href="__YT__" target="_blank" rel="noopener" data-t="Watch the film">Watch the film</a> · <a href="__ARTICLE__" target="_blank" rel="noopener" data-t="Read the article">Read the article</a> · <a href="__REPO__" target="_blank" rel="noopener">GitHub</a></span></p>
+ </details>
+</div></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), I = window.I18N, T = s => (I ? I.t(s) : s), EST = window.EST || null;
+  const help = $("xo-help"), list = $("xo-stages"), langs = $("xo-langs"), cost = $("xo-cost"), rail = $("xo-rail");
+  const ready = () => window.FILM && window.FILM_READY && $("next") && $("back") && $("play");
+  const touch = matchMedia("(pointer:coarse)").matches;
+  const now = () => { const n = $("number"), k = n ? parseInt(n.textContent, 10) - 1 : 0; return isNaN(k) ? 0 : k; };
+  const playing = () => $("play") && $("play").textContent === "Pause";
+  function seek(t) { const F = window.FILM, bar = $("bar"), r = bar.getBoundingClientRect(); if (r.width > 4) { bar.dispatchEvent(new MouseEvent("click", { clientX: r.left + r.width * Math.max(0, Math.min(0.9999, t / F.total)), bubbles: true })); return true; } return false; }
+  function jump(k) { if (!ready()) return; const F = window.FILM; if (playing()) $("play").click(); $("reset").click();          /* a jump shows the stage from its own camera, whatever the reader turned before */ if (!seek(F.starts[k] + (F.steps[k].poster || Math.max(0.5, F.steps[k].seconds - 0.45)))) { for (let i = 0; i < F.steps.length; i++) $("back").click(); for (let i = 0; i < k; i++) $("next").click(); } }
+  const closePops = except => [list, langs, cost].forEach(p => { if (p !== except) p.classList.remove("on"); });
+  const M = x => (x / 1e6).toLocaleString(I ? { en: "en-US", zh: "zh-CN", vi: "vi-VN", uk: "uk-UA", ru: "ru-RU" }[I.lang] : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  function drawCost() {
+    if (!EST) { cost.innerHTML = ""; return; }
+    const pct = v => v.toLocaleString(I ? { en: "en-US", zh: "zh-CN", vi: "vi-VN", uk: "uk-UA", ru: "ru-RU" }[I.lang] : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+    const bars = [["Equipment", 43.74], ["Construction", 37.29], ["Other costs", 10.39], ["Contingency", 8.58]].map(([k, v]) => `<div class="bar"><span>${T(k)}</span><em style="width:${(v * 5.2).toFixed(0)}px"></em><span>${pct(v)}</span></div>`).join("");
+    const rows = Object.entries(EST.groups).map(([g, v]) => `<tr><td>${T(g)}</td><td>${M(v[0])}</td><td>${M(v[1])}</td><td>${M(v[2])}</td></tr>`).join("");
+    const perW = T("Per watt: the filing's figure is about US${a}/W, against US$5.79/W for a typical large land data center in Shanghai (Turner & Townsend 2026-27): about a third more.").replace("{a}", EST.owner_usd_per_w.toLocaleString(I && I.lang !== "en" && I.lang !== "zh" ? "ru-RU" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    cost.innerHTML = `<h3>${T("What did it cost?")}</h3><div>${T("Phase 1, 2.3 MW. Figures in million yuan (2025 average: 7.14 yuan to the US dollar).")}</div><h4>${T("The owner's filing: 125.7 M yuan (about US$17.6 M)")}</h4>${bars}<div class="small">${T("Highlander filing (2024), its project budget. No line for servers: the tenants' own computing clusters moved in.")}</div>` +
+      `<h4>${T("Independent estimate from public unit prices")}</h4><table><tr><th>${T("Group")}</th><th>${T("Low")}</th><th>${T("Mid")}</th><th>${T("High")}</th></tr>${rows}<tr class="tot"><td>${T("Total, excluding servers")}</td><td>${M(EST.total[0])}</td><td>${M(EST.total[1])}</td><td>${M(EST.total[2])}</td></tr></table><a class="dl" href="Lingang_Phase1_Independent_Estimate_v2.xlsx" download>${T("Download the estimate (xlsx)")}</a>` +
+      `<div class="small">${perW} ${T("Ranges, not a quote: quantities from the design report (steel: 1,050 t jacket, 202 t cylinder, 202 t topside, 320 t piles; 1.6 km of 35 kV cable; 8 switchgear units; marine works; onshore centre); rates from public 2022–2026 sources. Chinese crane-vessel and barge day rates are not public.")} </div>`;
+  }
+  function drawStages() {
+    if (!ready()) return; const F = window.FILM, k0 = now();
+    list.innerHTML = ""; rail.innerHTML = "";
+    F.steps.forEach((s, i) => {
+      const d = document.createElement("div"); d.innerHTML = "<b>" + String(i + 1).padStart(2, "0") + "</b><span></span><i></i>"; d.querySelector("span").textContent = T(s.title); d.querySelector("i").textContent = T(s.kind || ""); d.onclick = () => { list.classList.remove("on"); jump(i); }; if (i === k0) d.className = "now"; list.appendChild(d);
+      const b = document.createElement("button"); b.title = String(i + 1).padStart(2, "0") + " · " + T(s.title); b.setAttribute("aria-label", b.title); b.onclick = () => jump(i); rail.appendChild(b);
+    });
+  }
+  function drawLangs() {
+    if (!I) { $("xo-lang").style.display = "none"; return; }
+    $("xo-langname").textContent = I.names[I.lang]; langs.innerHTML = ""; const w = $("xo-wlang"); w.innerHTML = "";
+    Object.keys(I.names).forEach(l => {
+      const d = document.createElement("div"); d.textContent = I.names[l]; if (l === I.lang) d.className = "now"; d.onclick = () => { langs.classList.remove("on"); I.set(l); }; langs.appendChild(d);
+      const b = document.createElement("button"); b.textContent = I.names[l]; if (l === I.lang) b.className = "now"; b.onclick = () => I.set(l); w.appendChild(b);
+    });
+  }
+  function applyLang() {
+    document.querySelectorAll("[data-t]").forEach(e => { e.textContent = T(e.getAttribute("data-t")); });
+    $("xo-hinttext").textContent = T(touch ? "Drag to turn · pinch to zoom" : "Drag to turn · scroll to zoom");
+    ["xo-back", "xo-next", "xo-reset"].forEach((id, i) => $(id).setAttribute("aria-label", T(["Back", "Next", "Reset view"][i]))); $("xo-lang").setAttribute("aria-label", T("Language"));
+    document.title = T("A data center in the sea") + " · " + T("Step by step in 3D");
+    drawLangs(); drawCost(); drawStages(); last = -2; tick();
+  }
+  let last = -2, lastPlay = null;
+  function tick() {
+    if (!ready()) return; const F = window.FILM, k = now(), p = playing(), end = $("play").textContent === "Replay";
+    if (k !== last) { last = k; $("xo-now").innerHTML = "<b>" + String(k + 1).padStart(2, "0") + "/" + F.steps.length + "</b>"; $("xo-now").appendChild(document.createTextNode(T(F.steps[k].title)));
+      [...rail.children].forEach((b, i) => { b.className = i === k ? "now" : i < k ? "done" : ""; }); [...list.children].forEach((d, i) => { d.className = i === k ? "now" : ""; }); }
+    const key = p ? "Pause" : end ? "Replay" : "Play"; if (key !== lastPlay) { lastPlay = key; $("xo-pl").textContent = T(key); $("xo-play").setAttribute("aria-label", T(key)); $("xo-pi").innerHTML = p ? '<path d="M3.500 2.500h3v11h-3zM9.500 2.500h3v11h-3z"/>' : '<path d="M4 2.500l10 5.500-10 5.500z"/>'; }
+  }
+  $("xo-stb").onclick = e => { e.stopPropagation(); closePops(list); list.classList.toggle("on"); };
+  $("xo-cb").onclick = e => { e.stopPropagation(); closePops(cost); cost.classList.toggle("on"); };
+  $("xo-lang").onclick = e => { e.stopPropagation(); closePops(langs); langs.classList.toggle("on"); };
+  document.addEventListener("click", e => { [[list, "xo-stb"], [cost, "xo-cb"], [langs, "xo-lang"]].forEach(([p, b]) => { if (!p.contains(e.target) && !$(b).contains(e.target)) p.classList.remove("on"); }); });
+  $("xo-hb").onclick = () => help.classList.remove("off");
+  const hint = () => { const h = $("xo-hint"); h.classList.add("on"); const off = () => h.classList.remove("on"); setTimeout(off, 6500); $("c").addEventListener("pointerdown", off, { once: true }); };
+  $("xo-free").onclick = () => { help.classList.add("off"); hint(); };
+  $("xo-tour").onclick = () => { help.classList.add("off"); const go = () => { if (!ready()) { setTimeout(go, 300); return; } if (playing()) $("play").click(); seek(0); if (!playing()) $("play").click(); }; go(); };
+  help.onclick = e => { if (e.target === help) { help.classList.add("off"); hint(); } };
+  const step = d => { if (!ready()) return; jump(Math.max(0, Math.min(window.FILM.steps.length - 1, now() + d))); };          /* Back and Next land on the same moment of a stage as the rail does */
+  $("xo-back").onclick = () => step(-1); $("xo-next").onclick = () => step(1); $("xo-play").onclick = () => $("play").click(); $("xo-reset").onclick = () => $("reset").click();
+  addEventListener("keydown", e => { if (!help.classList.contains("off") || e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === " ") { e.preventDefault(); $("play").click(); } });
+  // two fingers: pinch to zoom (the player itself knows only the wheel); one finger still turns the view
+  { const c = $("c"), pts = new Map(); let d0 = 0;
+    const dist = () => { const a = [...pts.values()]; return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); };
+    c.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { d0 = dist(); c.dispatchEvent(new PointerEvent("pointerup", { pointerId: e.pointerId })); } }, true);
+    c.addEventListener("pointermove", e => { if (e.pointerType !== "touch" || !pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size >= 2) { e.stopImmediatePropagation(); const d = dist(); if (d0 > 0 && d > 0) { c.dispatchEvent(new WheelEvent("wheel", { deltaY: -Math.log(d / d0) * 900, cancelable: true })); d0 = d; } } }, true);
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) d0 = 0; }; c.addEventListener("pointerup", up, true); c.addEventListener("pointercancel", up, true); }
+  const boot = () => { if (!ready()) { setTimeout(boot, 250); return; } applyLang(); setInterval(tick, 160); };
+  if (I) I.on(applyLang);
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = T(e.getAttribute("data-t")); }); drawLangs(); drawCost(); $("xo-hinttext").textContent = T(touch ? "Drag to turn · pinch to zoom" : "Drag to turn · scroll to zoom");
+  boot();
+})();
+</script>
