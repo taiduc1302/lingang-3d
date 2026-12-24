@@ -8,6 +8,7 @@ This is a civil estimator's reconstruction from public sources: the design repor
 
 The page speaks five languages: English, 中文, Tiếng Việt, Українська and Русский.
 
+- The film, four and a half minutes: https://youtu.be/yH6Sb2yTNLs
 - Article and newsletter: https://www.linkedin.com/newsletters/applied-ai-for-estimating-7492958600961675265
 - Episode 1 of the series, Colossus 2 in Memphis: https://taiduc1302.github.io/colossus-2-3d/
 
