@@ -69,7 +69,7 @@ The **Cost** panel shows two figures for phase 1 (2.3 MW), both without servers:
 - the owner's budget from its 2024 filing: 125.7 million yuan;
 - an independent estimate from public unit prices: 80 to 175 million yuan, 120 million in the middle.
 
-The estimate is a range, not a quote. The workbook with every line, rate and source is `docs/Lingang_Phase1_Independent_Estimate_v2.xlsx`.
+The estimate is a range, not a quote. The workbook with every line, rate and source is `docs/Lingang_Phase1_Independent_Estimate_v3.xlsx`.
 
 ## Translations
 
@@ -80,9 +80,10 @@ The texts were machine-translated and checked in a second pass for each language
 - `docs/`: the site as served by GitHub Pages.
   - `index.html`: the page, the engine, three.js, the models and the texts in five languages, in one file.
   - `Lingang_UDC_concept_drawings_v1.pdf`: three concept sheets.
-  - `Lingang_Phase1_Independent_Estimate_v2.xlsx`: the estimate.
+  - `Lingang_Phase1_Independent_Estimate_v3.xlsx`: the estimate.
   - `og.jpg`: the link preview.
 - `tools/build_site.py`: builds `docs/` from the scene page. The scene and the 3D kit stay outside this repository.
+- `tools/store_values.py`: stores the results of the formulas in the estimate workbook, so that previews show them.
 - `web/overlay.html`: the welcome card, the stage rail, the player buttons, the language menu and the cost panel.
 - `web/translations.json`: every text in five languages.
 - `tests/`: checks of the page's text, run with `python -m unittest tests.test_site`.

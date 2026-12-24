@@ -1,5 +1,5 @@
 """Checks of the page's text, without a browser:  python -m unittest tests.test_site"""
-import json, pathlib, re, subprocess, sys, tempfile, unittest
+import json, pathlib, re, subprocess, sys, tempfile, unittest, zipfile
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -52,6 +52,19 @@ class FilmLink(unittest.TestCase):
     def test_the_film_links_can_be_left_out(self):
         html = build("--yt", "")
         self.assertNotIn("youtu.be", html); self.assertNotIn("Watch the film", html); self.assertNotIn("__", re.sub(r"<script>.*", "", html, flags=re.S))
+
+class Estimate(unittest.TestCase):
+    def test_the_workbook_shows_its_numbers_without_a_recalculation(self):
+        name = re.search(r'class="dl" href="([^"]+\.xlsx)"', SHIPPED).group(1)
+        self.assertIn(f"docs/{name}", read("README.md")); self.assertIn(name, read("web/overlay.html"))
+        with zipfile.ZipFile(ROOT / "docs" / name) as z:
+            sheet = z.read("xl/worksheets/sheet1.xml").decode("utf-8")
+            text = " ".join(z.read(n).decode("utf-8") for n in z.namelist())
+        cells = {m[0]: m[1] for m in re.findall(r'<c r="(\w+)"[^>]*><f>[^<]*</f><v ?(?:/>|>([^<]*)</v>)', sheet)}
+        self.assertEqual(len(cells), sheet.count("<f>")); self.assertEqual([k for k, v in cells.items() if not v], [])
+        est = json.loads(read("docs/index.html").split("<script>window.EST = ", 1)[1].split(";</script>", 1)[0])
+        for col, total in zip("JKL", est["total"]): self.assertAlmostEqual(float(cells[col + "20"]), total, places=2)
+        self.assertNotRegex(text, r"[A-Za-z]:\\|[A-Za-z]:/(?!/)\w|/Users/|absPath|lastModifiedBy")
 
 
 if __name__ == "__main__":
