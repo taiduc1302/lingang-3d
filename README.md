@@ -85,6 +85,7 @@ The texts were machine-translated and checked in a second pass for each language
 - `tools/build_site.py`: builds `docs/` from the scene page. The scene and the 3D kit stay outside this repository.
 - `web/overlay.html`: the welcome card, the stage rail, the player buttons, the language menu and the cost panel.
 - `web/translations.json`: every text in five languages.
+- `tests/`: checks of the page's text, run with `python -m unittest tests.test_site`.
 - `CREDITS.md`: models, textures, libraries and data, with their licences.
 
 Made by [Michael Vu](https://www.linkedin.com/in/vutaiduc/), civil estimator.
