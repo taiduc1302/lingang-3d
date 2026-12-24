@@ -67,5 +67,12 @@ class Estimate(unittest.TestCase):
         self.assertNotRegex(text, r"[A-Za-z]:\\|[A-Za-z]:/(?!/)\w|/Users/|absPath|lastModifiedBy")
 
 
+class Controls(unittest.TestCase):
+    def test_moving_the_view_has_its_angle(self):
+        """Right-drag and Shift + drag calculate with look.az. Behind a // comment it was never set, and one such drag emptied the picture until Reset."""
+        lines = [line for line in read("docs/index.html").splitlines() if "look.az = az;" in line]
+        self.assertEqual(len(lines), 1); self.assertNotIn("//", lines[0].split("look.az = az;")[0])
+
+
 if __name__ == "__main__":
     unittest.main()
