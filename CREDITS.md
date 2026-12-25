@@ -2,7 +2,9 @@
 
 ## 3D models
 
-The data center unit (jacket, cylinder, topside and the fit-out inside) and the six vessels (crane vessel, barge, tug, service boat, piling barge, cable barge) were modelled for this page in Blender from the sizes in the design report and from published photographs. They are inline in `docs/index.html` as glTF.
+The data center unit (jacket, cylinder, topside) and the six vessels (crane vessel, barge, tug, service boat, piling barge, cable barge) were modelled for this page in Blender from the sizes in the design report and from published photographs. They are inline in `docs/index.html` as glTF.
+
+The fit-out inside the cylinder (racks with coolers, decks, refrigerant pipes, cable ladders, service shafts, lift, escape ladders) is made by a Python script from exact solids with [build123d](https://github.com/gumyr/build123d) (Apache 2.0). The script checks that every body is closed, that no two bodies share the same space and that nothing floats. The models are in `web/models/`.
 
 The vessels, the fit-out inside the cylinder and the service boat are a concept: no source shows them in detail.
 

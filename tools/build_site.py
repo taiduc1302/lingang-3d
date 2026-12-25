@@ -5,12 +5,13 @@ The page is the kit's single-file build of the interactive scene with its texts 
 (welcome card, stage rail, player buttons, language menu, cost panel), the estimate numbers and the preview tags. Without --yt the film links are left out."""
 import argparse, json, pathlib, re, shutil
 from PIL import Image
+import add_inside
 p = argparse.ArgumentParser(); p.add_argument("--page", required=True); p.add_argument("--out", required=True)
 p.add_argument("--yt", default=""); p.add_argument("--article", default="https://www.linkedin.com/newsletters/applied-ai-for-estimating-7492958600961675265")
 p.add_argument("--url", default=""); p.add_argument("--og", default=""); p.add_argument("--repo", default="")
 p.add_argument("--estimate", required=True, help="the estimate as JSON: groups, total, owner_usd_per_w"); p.add_argument("--file", action="append", default=[], help="a file to serve beside the page (the drawings PDF, the estimate workbook)")
 o = p.parse_args(); out = pathlib.Path(o.out); out.mkdir(parents=True, exist_ok=True); here = pathlib.Path(__file__).resolve().parent
-html = pathlib.Path(o.page).read_text(encoding="utf-8")
+html = add_inside.add(pathlib.Path(o.page).read_text(encoding="utf-8"))          # the fit-out of the cylinder: web/models and web/inside.js
 # The kit embeds its whole texture set. This scene reads only concrete, dry_mud, rust and sky_band (recorded with a Proxy on FILES.tex while
 # every stage played, 2026-12-21); the plant sheet alone is 12 MB. Unread ones are swapped for a 1 x 1 image so the page loads in half the time.
 UNREAD = ["asphalt", "brushed", "grass", "gravel", "gravel_n", "leaves", "plants", "rock", "rock_n", "soil", "soil_n"]; n0 = len(html)
