@@ -4403,7 +4403,7 @@ const KIT = window.KIT = {};
       const u = t - starts[k], s = steps[k], b = viewOf(k, u), a = k ? viewOf(k - 1, steps[k - 1].seconds) : b.slice(); if (k) a[3] += steps[k - 1].seconds * driftOf(steps[k - 1]); if (a.length < 7) a[6] = fov0; if (b.length < 7) b[6] = fov0;
       const q = k && !s.cut ? K.ramp(u, 0, s.ease || 2.2) : 1, v = a.map((x, i) => i === 3 ? x + (((b[3] - x + 540) % 360 + 360) % 360 - 180) * q : K.lerp(x, b[i], q));
       if (Math.abs(camera.fov - v[6]) > 1e-4) camera.fov = v[6];
-      const az = (v[3] + u * driftOf(s) + user.az) * Math.PI / 180, el = K.clamp(v[4] + user.el, 5, 88) * Math.PI / 180; dist = v[5] * user.zoom; focus.copy(K.P(v[0] + user.x, v[1] + user.y, v[2])); camera.position.set(focus.x + dist * Math.sin(az) * Math.cos(el), focus.y + dist * Math.sin(el), focus.z + dist * Math.cos(az) * Math.cos(el)); camera.lookAt(focus); camera.near = Math.max(0.5, dist * 0.05); camera.far = 3200; camera.updateProjectionMatrix(); S.shadowSize(K.clamp(dist * 0.66, 42, S.shadowMax || 118));      // S.shadowMax: a site of a kilometre needs shadows further than 118 m look.az = az;
+      const az = (v[3] + u * driftOf(s) + user.az) * Math.PI / 180, el = K.clamp(v[4] + user.el, 5, 88) * Math.PI / 180; look.az = az; dist = v[5] * user.zoom; focus.copy(K.P(v[0] + user.x, v[1] + user.y, v[2])); camera.position.set(focus.x + dist * Math.sin(az) * Math.cos(el), focus.y + dist * Math.sin(el), focus.z + dist * Math.cos(az) * Math.cos(el)); camera.lookAt(focus); camera.near = Math.max(0.5, dist * 0.05); camera.far = 3200; camera.updateProjectionMatrix(); S.shadowSize(K.clamp(dist * 0.66, 42, S.shadowMax || 118));      // S.shadowMax: a site of a kilometre needs shadows further than 118 m
     }
     function paint(t) {
       if (RENDER) { picture.reset(); for (let i = 0; i < (window.SAMPLES || 1); i++) picture.sample(window.QUALITY === undefined ? 3 : window.QUALITY, focus); picture.show(); return; }
@@ -5027,6 +5027,7 @@ html,body{max-width:100vw;overflow:hidden}
 #xo-help details{margin-top:14px;font-size:12.5px;color:#4a566a}#xo-help summary{cursor:pointer;font-weight:600;color:#192437}
 #xo-help .tags span{display:inline-block;font-size:11px;letter-spacing:.08em;border:1px solid #192437;padding:1px 6px;margin-right:4px;color:#192437}
 #xo-help a{color:#c4470f}
+#xo-help a.xo-yt{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 16px;border:1.5px solid #c4470f;border-radius:4px;font-weight:600;text-decoration:none}#xo-help a.xo-yt svg{width:15px;height:15px;flex:none}
 #xo-wlang{position:absolute;right:16px;top:18px;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
 #xo-wlang button{font:600 11.5px "Segoe UI",Inter,"Microsoft YaHei",Arial,sans-serif;border:1px solid #c9d0da;background:#fff;color:#4a566a;border-radius:3px;padding:3px 7px;cursor:pointer}
 #xo-wlang button.now{background:#192437;border-color:#192437;color:#fff}
@@ -5047,6 +5048,7 @@ html,body{max-width:100vw;overflow:hidden}
  <button id="xo-stb" aria-haspopup="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span data-t="Stages">Stages</span></button>
  <button id="xo-cb" aria-haspopup="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13V8M8 13V3M13 13V6"/></svg><span data-t="Cost">Cost</span></button>
  <a id="xo-dwg" href="Lingang_UDC_concept_drawings_v1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 2.5h11v11h-11zM2.5 6h11M6 6v7.5"/></svg><span data-t="Drawings">Drawings</span></a>
+ <a class="hot wide" id="xo-film" href="https://youtu.be/yH6Sb2yTNLs" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg><span data-t="Film">Film</span></a>
  <a class="wide" href="https://www.linkedin.com/newsletters/applied-ai-for-estimating-7492958600961675265" target="_blank" rel="noopener"><span data-t="Article">Article</span></a>
  <button id="xo-hb" aria-label="Help"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6.2"/><path d="M6.3 6.3a1.8 1.8 0 113 1.3c-.7.6-1.3 1-1.3 1.9M8 11.6v.2"/></svg><span class="wide" data-t="Help">Help</span></button>
  <button id="xo-lang" aria-haspopup="true" aria-label="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.3"/><path d="M1.7 8h12.6M8 1.7c2.2 2 2.2 10.600 0 12.600M8 1.700c-2.200 2-2.200 10.600 0 12.600"/></svg><span id="xo-langname">English</span></button>
@@ -5070,6 +5072,7 @@ html,body{max-width:100vw;overflow:hidden}
  <h1><span data-t="A data center in the sea">A data center in the sea</span><small data-t="Step by step in 3D">Step by step in 3D</small></h1>
  <p data-t="How the data center in the Lingang offshore wind farm off Shanghai was built, delivered and run: a steel cylinder with 192 racks, standing on four piles, cooled by the sea."></p>
  <div class="by" data-t="Rebuilt in 3D from the public design report by a civil estimator."></div>
+ <a class="xo-yt" href="https://youtu.be/yH6Sb2yTNLs" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3l8 5-8 5z"/></svg><span data-t="Watch the film">Watch the film</span></a>
  <div id="xo-tips">
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12a8 8 0 0114-5.300M20 12a8 8 0 01-14 5.300M18 3v4h-4M6 21v-4h4"/></svg><b data-t="Turn">Turn</b><span data-t="drag">drag</span></div>
   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M10.500 8v5M8 10.500h5"/></svg><b data-t="Zoom">Zoom</b><span data-t="scroll or pinch">scroll or pinch</span></div>
@@ -5101,7 +5104,7 @@ html,body{max-width:100vw;overflow:hidden}
     const rows = Object.entries(EST.groups).map(([g, v]) => `<tr><td>${T(g)}</td><td>${M(v[0])}</td><td>${M(v[1])}</td><td>${M(v[2])}</td></tr>`).join("");
     const perW = T("Per watt: the filing's figure is about US${a}/W, against US$5.79/W for a typical large land data center in Shanghai (Turner & Townsend 2026-27): about a third more.").replace("{a}", EST.owner_usd_per_w.toLocaleString(I && I.lang !== "en" && I.lang !== "zh" ? "ru-RU" : "en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
     cost.innerHTML = `<h3>${T("What did it cost?")}</h3><div>${T("Phase 1, 2.3 MW. Figures in million yuan (2025 average: 7.14 yuan to the US dollar).")}</div><h4>${T("The owner's filing: 125.7 M yuan (about US$17.6 M)")}</h4>${bars}<div class="small">${T("Highlander filing (2024), its project budget. No line for servers: the tenants' own computing clusters moved in.")}</div>` +
-      `<h4>${T("Independent estimate from public unit prices")}</h4><table><tr><th>${T("Group")}</th><th>${T("Low")}</th><th>${T("Mid")}</th><th>${T("High")}</th></tr>${rows}<tr class="tot"><td>${T("Total, excluding servers")}</td><td>${M(EST.total[0])}</td><td>${M(EST.total[1])}</td><td>${M(EST.total[2])}</td></tr></table><a class="dl" href="Lingang_Phase1_Independent_Estimate_v2.xlsx" download>${T("Download the estimate (xlsx)")}</a>` +
+      `<h4>${T("Independent estimate from public unit prices")}</h4><table><tr><th>${T("Group")}</th><th>${T("Low")}</th><th>${T("Mid")}</th><th>${T("High")}</th></tr>${rows}<tr class="tot"><td>${T("Total, excluding servers")}</td><td>${M(EST.total[0])}</td><td>${M(EST.total[1])}</td><td>${M(EST.total[2])}</td></tr></table><a class="dl" href="Lingang_Phase1_Independent_Estimate_v3.xlsx" download>${T("Download the estimate (xlsx)")}</a>` +
       `<div class="small">${perW} ${T("Ranges, not a quote: quantities from the design report (steel: 1,050 t jacket, 202 t cylinder, 202 t topside, 320 t piles; 1.6 km of 35 kV cable; 8 switchgear units; marine works; onshore centre); rates from public 2022–2026 sources. Chinese crane-vessel and barge day rates are not public.")} </div>`;
   }
   function drawStages() {
