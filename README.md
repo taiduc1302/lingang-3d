@@ -29,7 +29,7 @@ The page speaks five languages: English, 中文, Tiếng Việt, Українс�
 
 A link can open the page in one language: add `?lang=zh`, `?lang=vi`, `?lang=uk`, `?lang=ru` or `?lang=en` to the address.
 
-The page loads about 12 MB. It works in a desktop browser and on a phone.
+The page loads about 13 MB. It works in a desktop browser and on a phone.
 
 ## The 17 stages
 
@@ -83,7 +83,9 @@ The texts were machine-translated and checked in a second pass for each language
   - `Lingang_Phase1_Independent_Estimate_v3.xlsx`: the estimate.
   - `og.jpg`: the link preview.
 - `tools/build_site.py`: builds `docs/` from the scene page. The scene and the 3D kit stay outside this repository.
+- `tools/add_inside.py`: puts the fit-out of the cylinder into the page; `build_site.py` calls it.
 - `tools/store_values.py`: stores the results of the formulas in the estimate workbook, so that previews show them.
+- `web/models/` and `web/inside.js`: the fit-out as three glTF files (one rack, one deck, the parts that go through all decks) and the code that stands them in the scene.
 - `web/overlay.html`: the welcome card, the stage rail, the player buttons, the language menu and the cost panel.
 - `web/translations.json`: every text in five languages.
 - `tests/`: checks of the page's text, run with `python -m unittest tests.test_site`.
